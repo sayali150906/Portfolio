@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sayali Chimbalkar | Portfolio</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", Arial, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(120deg, #1b0b2e, #0b132e);
+      color: white;
+      overflow-x: hidden;
+    }
+
+    header {
+      width: 100%;
+      padding: 18px 10%;
+      background: rgba(255, 255, 255, 0.08);
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 1000;
+      backdrop-filter: blur(12px);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+    }
+
+    header h2 {
+      font-size: 22px;
+      font-weight: bold;
+      background: linear-gradient(to right, #ff4ecd, #a855f7);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 18px;
+    }
+
+    nav ul li a {
+      text-decoration: none;
+      color: white;
+      font-size: 14px;
+      font-weight: 500;
+      transition: 0.3s;
+    }
+
+    nav ul li a:hover {
+      color: #ff4ecd;
+    }
+
+    .menu-btn {
+      display: none;
+      font-size: 28px;
+      cursor: pointer;
+      color: white;
+    }
+
+    section {
+      padding: 90px 10%;
+    }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 50px;
+      padding-top: 140px;
+    }
+
+    .hero-text h1 {
+      font-size: 50px;
+      margin-bottom: 10px;
+    }
+
+    .hero-text h1 span {
+      background: linear-gradient(to right, #ff4ecd, #a855f7);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-text h3 {
+      font-size: 22px;
+      margin-bottom: 15px;
+      color: #d4d4d4;
+    }
+
+    .hero-text p {
+      font-size: 15px;
+      color: #c9c9c9;
+      max-width: 600px;
+      margin-bottom: 20px;
+      line-height: 1.8;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 15px;
+      flex-wrap: wrap;
+      margin-top: 20px;
+    }
+
+    .btn {
+      padding: 12px 18px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: bold;
+      text-decoration: none;
+      transition: 0.3s;
+      display: inline-block;
+    }
+
+    .btn-primary {
+      background: linear-gradient(to right, #ff4ecd, #a855f7);
+      color: white;
+      border: none;
+      box-shadow: 0px 0px 15px rgba(255, 78, 205, 0.4);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0px 0px 20px rgba(168, 85, 247, 0.6);
+    }
+
+    .btn-outline {
+      border: 2px solid #ff4ecd;
+      color: #ff4ecd;
+      background: transparent;
+    }
+
+    .btn-outline:hover {
+      background: #ff4ecd;
+      color: white;
+      transform: translateY(-3px);
+    }
+
+    /* PHOTO */
+    .hero-photo img {
+      width: 300px;
+      height: 300px;
+      border-radius: 18px;
+      object-fit: cover;
+      border: 3px solid rgba(255, 78, 205, 0.6);
+      box-shadow: 0px 0px 25px rgba(255, 78, 205, 0.35);
+      transition: 0.3s;
+    }
+
+    .hero-photo img:hover {
+      transform: scale(1.05);
+    }
+
+    /* SECTION TITLE */
+    .section-title {
+      font-size: 32px;
+      margin-bottom: 25px;
+      font-weight: bold;
+      background: linear-gradient(to right, #ff4ecd, #a855f7);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* GRID */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    /* CARD */
+    .card {
+      background: rgba(255, 255, 255, 0.08);
+      padding: 20px;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      transition: 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      border-color: #ff4ecd;
+      box-shadow: 0px 0px 20px rgba(255, 78, 205, 0.25);
+    }
+
+    .card h3 {
+      font-size: 17px;
+      margin-bottom: 10px;
+      color: white;
+    }
+
+    .card p {
+      font-size: 14px;
+      color: #d0d0d0;
+      line-height: 1.7;
+    }
+
+    /* CONTACT */
+    .contact-box {
+      text-align: center;
+      padding: 30px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+    }
+
+    .contact-box p {
+      font-size: 15px;
+      margin-bottom: 10px;
+      color: #d6d6d6;
+    }
+
+    .contact-box a {
+      color: #ff4ecd;
+      font-weight: bold;
+      text-decoration: none;
+    }
+
+    footer {
+      text-align: center;
+      padding: 15px;
+      background: rgba(0, 0, 0, 0.5);
+      color: #bdbdbd;
+      font-size: 14px;
+      border-top: 1px solid rgba(255, 255, 255, 0.15);
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      nav ul {
+        display: none;
+        flex-direction: column;
+        position: absolute;
+        top: 70px;
+        right: 10%;
+        background: rgba(0, 0, 0, 0.9);
+        padding: 15px;
+        border-radius: 12px;
+        width: 220px;
+      }
+
+      nav ul.active {
+        display: flex;
+      }
+
+      .menu-btn {
+        display: block;
+      }
+
+      .hero {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .hero-photo img {
+        width: 240px;
+        height: 240px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <h2></h2>
+
+    <nav>
+      <ul id="navLinks">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#internship">Internship</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#research">Research</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#certificates">Certificates</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+
+    <div class="menu-btn" onclick="toggleMenu()">☰</div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="hero-text">
+      <h1>Hello, I'm <span>Sayali Chimbalkar</span></h1>
+      <h3>B.Tech CSE (AI & DS) Student</h3>
+
+      <p>
+        Motivated and responsible Engineering student with strong analytical and creative skills.
+        A self-driven individual with a keen interest in technology and problem-solving.
+        Seeking an opportunity to gain hands-on experience and contribute effectively to a dynamic work environment.
+      </p>
+
+      <div class="btn-group">
+        <a class="btn btn-primary" href="mailto:chimbalkarsayali@gmail.com">Hire Me</a>
+        <a class="btn btn-outline" target="_blank" href="https://github.com/sayali150906">GitHub</a>
+        <a class="btn btn-outline" target="_blank" href="https://www.linkedin.com/in/sayali-chimbalkar">LinkedIn</a>
+      </div>
+    </div>
+
+    <!-- PHOTO -->
+    <div class="hero-photo">
+      <img src="AIDS_014_Sayali.jpg" alt="Sayali Chimbalkar">
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <h2 class="section-title">About Me</h2>
+    <div class="card">
+      <p>
+        I am Sayali Chimbalkar, currently pursuing B.Tech in Computer Science & Engineering (AI & DS)
+        at Sanjivani University. I have completed my Diploma in Computer Technology from
+        Sanjivani K.B.P. Polytechnic, Kopargaon. I am passionate about Web Development, AI/ML,
+        and deep learning-based projects.
+      </p>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <h2 class="section-title">Technical Skills</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>Programming Languages</h3>
+        <p>C, C++, Java, Python</p>
+      </div>
+
+      <div class="card">
+        <h3>Web Development</h3>
+        <p>HTML, CSS, JavaScript</p>
+      </div>
+
+      <div class="card">
+        <h3>AI / ML</h3>
+        <p>Deep Learning, CNN, LaneNet, VGG16, DBSCAN, OpenCV</p>
+      </div>
+
+      <div class="card">
+        <h3>Tools & Platforms</h3>
+        <p>Git, GitHub, JIRA, Jupyter Notebook, DevOps Tools</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTERNSHIP -->
+  <section id="internship">
+    <h2 class="section-title">Internship Experience</h2>
+
+    <div class="card">
+      <h3>Front-End Web Developer Intern (Remote - 2025)</h3>
+      <p><b>Company:</b> WEBSOFTERA</p>
+      <p>
+        • Worked as a Front-End Web Developer intern on a live client project.<br>
+        • Gained 1 month of hands-on experience in front-end web development.<br>
+        • Contributed to the development of an AMC (Annual Maintenance Contract) Tracking System.<br>
+        • Implemented client requirements into responsive and user-friendly web interfaces.
+      </p>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <h2 class="section-title">Projects</h2>
+
+    <div class="grid">
+      <div class="card">
+        <h3>Smart Agriculture using IoT with AI (2024–2025)</h3>
+        <p>
+          • Built an AI-integrated IoT solution for smart farming and efficiency improvement.<br>
+          • Collected real-time data from soil moisture, temperature, and humidity sensors.<br>
+          • Applied machine learning models to optimize irrigation, crop health monitoring, and yield prediction.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>Road Lane Line Detection using LaneNet + VGG16 (2025–2026)</h3>
+        <p>
+          • Built a deep learning model using LaneNet + VGG16 and DBSCAN clustering for lane detection.<br>
+          • Trained and evaluated the model on real-world road datasets under varying lighting conditions.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESEARCH -->
+  <section id="research">
+    <h2 class="section-title">Research & Publication</h2>
+
+    <div class="grid">
+      <div class="card">
+        <h3>Published Research Paper (2024)</h3>
+        <p>
+          <b>Title:</b> Radar Missile System<br>
+          <b>Journal:</b> Research and Reviews: Advancement in Robotics<br>
+          <b>Volume:</b> Vol. 7, Issue 2, 2024<br><br>
+          Published research paper on Arduino-based radar missile and object detection system.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>Research Work</h3>
+        <p>
+          <b>Deep Learning–Driven Road Lane Line Detection Using LaneNet–VGG16 and DBSCAN</b><br><br>
+          Research work on autonomous driving lane detection using deep learning and clustering techniques.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section id="education">
+    <h2 class="section-title">Education</h2>
+
+    <div class="grid">
+      <div class="card">
+        <h3>B.Tech in CSE (AI & DS)</h3>
+        <p>Sanjivani University | CGPA: 7.8 | 2027</p>
+      </div>
+
+      <div class="card">
+        <h3>Diploma in Computer Technology</h3>
+        <p>Sanjivani K.B.P. Polytechnic, Kopargaon | 78.8% | 2021 - 2024</p>
+      </div>
+
+      <div class="card">
+        <h3>SSC (10th)</h3>
+        <p>Shri Saibaba Kanya Vidya Mandir, Shirdi | 83.6% | 2020 - 2021</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CERTIFICATES -->
+  <section id="certificates">
+    <h2 class="section-title">Certificates</h2>
+
+    <div class="grid">
+      <div class="card">
+        <h3>Cloud Fundamentals (IBM)</h3>
+      </div>
+
+      <div class="card">
+        <h3>DevOps Fundamentals (IBM)</h3>
+      </div>
+
+      <div class="card">
+        <h3>Business Intelligence (IBM)</h3>
+      </div>
+
+      <div class="card">
+        <h3>Predictive Modeling with IBM SPSS Modeler (IBM)</h3>
+      </div>
+
+      <div class="card">
+        <h3>Learning Analytics Tool (NPTEL)</h3>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <h2 class="section-title">Contact</h2>
+
+    <div class="contact-box">
+      <p><b>Email:</b> <a href="mailto:chimbalkarsayali@gmail.com">chimbalkarsayali@gmail.com</a></p>
+      <p><b>Phone:</b> 9518727361</p>
+      <p><b>LinkedIn:</b> <a target="_blank" href="https://www.linkedin.com/in/sayali-chimbalkar">linkedin.com/in/sayali-chimbalkar</a></p>
+      <p><b>GitHub:</b> <a target="_blank" href="https://github.com/sayali150906">github.com/sayali150906</a></p>
+      <p><b>Location:</b> Shirdi, Ahilyanagar, Maharashtra, India</p>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>© 2026 Sayali Chimbalkar | Portfolio Website</p>
+  </footer>
+
+  <!-- JAVASCRIPT -->
+  <script>
+    function toggleMenu() {
+      document.getElementById("navLinks").classList.toggle("active");
+    }
+
+    document.querySelectorAll("nav ul li a").forEach(link => {
+      link.addEventListener("click", function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute("href"));
+        target.scrollIntoView({ behavior: "smooth" });
+        document.getElementById("navLinks").classList.remove("active");
+      });
+    });
+  </script>
+
+</body>
+</html>
